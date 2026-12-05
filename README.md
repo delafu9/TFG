@@ -42,7 +42,7 @@ Este proyecto es una plataforma de apoyo al estudio diseñada como Trabajo de Fi
    VITE_FIREBASE_APP_ID=tu_app_id
    GEMINI_API_KEY=tu_clave_api_gemini
    ```
-   > `GEMINI_API_KEY` no lleva prefijo `VITE_` para que nunca se incruste en el bundle del navegador. En desarrollo se usa exclusivamente desde el proxy de servidor en Vite (`server/devGeminiMiddleware.js`), y en producción desde Firebase Cloud Functions (`functions/index.js`).
+   > `GEMINI_API_KEY` no lleva prefijo `VITE_` para que nunca se incruste en el bundle del navegador. En desarrollo se usa desde el proxy de servidor en Vite (`server/devGeminiMiddleware.js`), y en producción desde Vercel Serverless Functions (`api/gemini.js`) o Firebase Cloud Functions (`functions/index.js`).
 
 4. **Ejecutar en desarrollo**:
    ```bash
@@ -56,8 +56,9 @@ Este proyecto es una plataforma de apoyo al estudio diseñada como Trabajo de Fi
 - `src/services`: Cliente HTTP autenticado hacia el endpoint seguro de IA (`/api/gemini`).
 - `src/firebase`: Configuración de la base de datos y autenticación.
 - `src/contexts`: Gestión del estado global (Autenticación).
+- `api`: Serverless Function de Vercel (`/api/gemini`) para ejecutar Gemini de forma segura en producción.
 - `functions`: Firebase Cloud Function (`geminiApi`) y lógica central de Gemini protegida en servidor.
-- `server`: Middleware de desarrollo en Vite para proxy seguro de `/api/gemini` con verificación de token Firebase.
+- `server`: Handler HTTP compartido y middleware de desarrollo en Vite con verificación de token Firebase.
 
 ## 📝 Notas del Proyecto
 
